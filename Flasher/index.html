@@ -98,7 +98,8 @@
   <div class="notice">
     <b>Pick the entry that matches your device exactly.</b> The flasher blocks ESP32 ↔ ESP32-S3
     mix-ups automatically, but it cannot tell a 4&nbsp;MB Basic from a 16&nbsp;MB one, a Fire/Core2
-    from a Waveshare Touch-LCD-3.5, or a CoreS3 from a JC3248W535 — flashing the wrong one of
+    from a Waveshare Touch-LCD-3.5, or a CoreS3 from a JC3248W535 or one of the 1.54&Prime;
+    boards (nor the Waveshare 1.54&Prime; from the Spotpear one) — flashing the wrong one of
     those will not work. Connect only one device at a
     time via USB, then press its Install button and choose the serial port that appears.
   </div>
@@ -158,6 +159,28 @@
     </esp-web-install-button>
   </div>
 
+  <div class="card">
+    <div class="card-info">
+      <h2>Waveshare ESP32-S3-LCD-1.54 / Touch-LCD-1.54</h2>
+      <p>Waveshare 1.54&Prime; 240&times;240 ESP32-S3 board (SKU 33866&ndash;33869, touch or not, battery or not; non-M5Stack). Not yet confirmed on real hardware &mdash; feedback welcome.</p>
+      <div class="version" data-group="WS_LCD154">Version: <b>…</b></div>
+    </div>
+    <esp-web-install-button manifest="manifest-ws_lcd154.json" data-group="WS_LCD154">
+      <button slot="activate">Install</button>
+    </esp-web-install-button>
+  </div>
+
+  <div class="card">
+    <div class="card-info">
+      <h2>Spotpear ESP32-S3-LCD-1.54 &ldquo;MUMA&rdquo;</h2>
+      <p>Spotpear 1.54&Prime; 240&times;240 ESP32-S3 N16R8 board, sold as &ldquo;DeepSeek XiaoZhi AI 1.54 inch LCD&rdquo; (touch or not, battery or not; non-M5Stack). Different pins from the Waveshare board &mdash; pick the right one. Not yet confirmed on real hardware.</p>
+      <div class="version" data-group="SP_LCD154">Version: <b>…</b></div>
+    </div>
+    <esp-web-install-button manifest="manifest-sp_lcd154.json" data-group="SP_LCD154">
+      <button slot="activate">Install</button>
+    </esp-web-install-button>
+  </div>
+
   <div class="notes">
     <h3>Before you start</h3>
     <ul>
@@ -171,9 +194,9 @@
           the <b>Waveshare Touch-LCD-3.5</b> has a USB-UART bridge (WCH CH34x family on recent
           Waveshare boards — Windows 10/11 usually recognise it out of the box, otherwise install the
           <a href="https://www.wch-ic.com/downloads/CH343SER_EXE.html">CH343 driver</a>).
-          <b>CoreS3</b> and the <b>JC3248W535</b> use the chip's native USB and need no driver on
-          any system.</li>
-      <li>If a CoreS3 or JC3248W535 doesn't show a serial port, hold its <b>BOOT</b> button while
+          <b>CoreS3</b>, the <b>JC3248W535</b> and the <b>1.54&Prime; Waveshare/Spotpear</b> boards use
+          the chip's native USB and need no driver on any system.</li>
+      <li>If a CoreS3, JC3248W535 or 1.54&Prime; board doesn't show a serial port, hold its <b>BOOT</b> button while
           plugging in the USB cable, then try again (on the CoreS3 hold the reset button ~3&nbsp;s
           until the green LED lights).</li>
       <li>Choosing <b>Erase device</b> during install wipes saved settings — recommended for a

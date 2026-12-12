@@ -22,5 +22,37 @@
     "commands": [
       "--chip esp32s3 --port %port --baud %baud --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 80m 0x0 %PATH\\M5_NightscoutMon.ino.bootloader.bin 0x8000 %PATH\\M5_NightscoutMon.ino.partitions.bin 0x10000 %PATH\\M5_NightscoutMon.ino.bin"
     ]
+  },
+  {
+    "name": "M5_NightscoutMon for Guition JC3248W535 3.5\" (ESP32-S3, 16MB, non-M5 board)",
+    "version": "v1.0.0",
+    "path": "JC3248W535",
+    "commands": [
+      "--chip esp32s3 --port %port --baud %baud --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 80m 0x0 %PATH\\M5_NightscoutMon.ino.bootloader.bin 0x8000 %PATH\\M5_NightscoutMon.ino.partitions.bin 0x10000 %PATH\\M5_NightscoutMon.ino.bin"
+    ]
+  },
+  {
+    "name": "M5_NightscoutMon for Waveshare ESP32-Touch-LCD-3.5 (ESP32, 16MB, non-M5 board)",
+    "version": "v1.0.0",
+    "path": "WS_TouchLCD35",
+    "commands": [
+      "--chip esp32 --port %port --baud %baud --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 80m 0x1000 %PATH\\M5_NightscoutMon.ino.bootloader.bin 0x8000 %PATH\\M5_NightscoutMon.ino.partitions.bin 0x10000 %PATH\\M5_NightscoutMon.ino.bin"
+    ]
+  },
+  {
+    "name": "M5_NightscoutMon for Waveshare ESP32-S3-(Touch-)LCD-1.54 (ESP32-S3, 16MB, non-M5 board)",
+    "version": "v1.0.0",
+    "path": "WS_LCD154",
+    "commands": [
+      "--chip esp32s3 --port %port --baud %baud --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 80m 0x0 %PATH\\M5_NightscoutMon.ino.bootloader.bin 0x8000 %PATH\\M5_NightscoutMon.ino.partitions.bin 0x10000 %PATH\\M5_NightscoutMon.ino.bin"
+    ]
+  },
+  {
+    "name": "M5_NightscoutMon for Spotpear ESP32-S3-LCD-1.54 MUMA (ESP32-S3, 16MB, non-M5 board)",
+    "version": "v1.0.0",
+    "path": "SP_LCD154",
+    "commands": [
+      "--chip esp32s3 --port %port --baud %baud --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 80m 0x0 %PATH\\M5_NightscoutMon.ino.bootloader.bin 0x8000 %PATH\\M5_NightscoutMon.ino.partitions.bin 0x10000 %PATH\\M5_NightscoutMon.ino.bin"
+    ]
   }
 ]

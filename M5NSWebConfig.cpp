@@ -1,4 +1,4 @@
-#include "M5NSDevice.h"  // SD.h + M5Unified, or a non-M5 board shim (-DDEVICE_JC3248W535 / -DDEVICE_WS_TOUCH_LCD_35)
+#include "M5NSDevice.h"  // SD.h + M5Unified, or a non-M5 board shim (-DDEVICE_JC3248W535 / -DDEVICE_WS_TOUCH_LCD_35 / -DDEVICE_WS_LCD_154 / -DDEVICE_SP_LCD_154)
 
 #include <Preferences.h>
 #include <WiFi.h>
@@ -34,6 +34,11 @@ static const char* updateVariantPath() {
   // Classic-ESP32 16MB board: must come before the flash-size fallback, which would
   // otherwise route it to the ESP32_16MB (M5 panel/pins) image.
   return "WS_TouchLCD35";
+#elif defined(DEVICE_WS_LCD_154)
+  // 1.54" ESP32-S3 boards: also ahead of the generic S3 (CoreS3) branch.
+  return "WS_LCD154";
+#elif defined(DEVICE_SP_LCD_154)
+  return "SP_LCD154";
 #elif CONFIG_IDF_TARGET_ESP32S3
   return "CoreS3";
 #else

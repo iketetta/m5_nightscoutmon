@@ -25,6 +25,11 @@
                    2 MB PSRAM, ST7796 SPI panel): M5Unified swapped for the
                    hal_ws_touchlcd35 shim via -DDEVICE_WS_TOUCH_LCD_35. Drawn with
                    M5GFX only (no extra library).
+      WS_LCD154  - Waveshare ESP32-S3-LCD-1.54 / ESP32-S3-Touch-LCD-1.54 (ESP32-S3, 16 MB,
+                   8 MB PSRAM, 1.54" 240x240 ST7789): hal_lcd154 shim via
+                   -DDEVICE_WS_LCD_154. M5GFX only.
+      SP_LCD154  - Spotpear ESP32-S3-LCD-1.54 "MUMA" N16R8 (same class, other pin map):
+                   hal_lcd154 shim via -DDEVICE_SP_LCD_154. M5GFX only.
 
     Board sub-variants (AXP192/AXP2101 PMU, IMU, RTC, touch) are auto-detected by
     M5Unified at runtime, so no further binaries are needed.
@@ -36,7 +41,8 @@
     something is missing.
 
 .PARAMETER Target
-    Basic4MB | ESP32_16MB | CoreS3 | JC3248W535 | WS_TouchLCD35 | All. Omit for an interactive menu.
+    Basic4MB | ESP32_16MB | CoreS3 | JC3248W535 | WS_TouchLCD35 | WS_LCD154 | SP_LCD154 | All.
+    Omit for an interactive menu.
 
 .PARAMETER ArduinoCli
     Path to arduino-cli.exe. If omitted, the script looks at the ARDUINO_CLI
@@ -50,7 +56,7 @@
 
 [CmdletBinding()]
 param(
-    [ValidateSet('Basic4MB', 'ESP32_16MB', 'CoreS3', 'JC3248W535', 'WS_TouchLCD35', 'All')]
+    [ValidateSet('Basic4MB', 'ESP32_16MB', 'CoreS3', 'JC3248W535', 'WS_TouchLCD35', 'WS_LCD154', 'SP_LCD154', 'All')]
     [string]$Target,
 
     [string]$ArduinoCli,
@@ -96,6 +102,11 @@ $Targets = [ordered]@{
     # by the shim) + the DEVICE define that swaps M5Unified for the hal_ws_touchlcd35 shim. PSRAM
     # must be on (UI + frame sprites live there). Hardware-validated August 2026.
     'WS_TouchLCD35' = @{ Fqbn = 'esp32:esp32:m5stack-fire:PartitionScheme=default,PSRAM=enabled'; Folder = 'WS_TouchLCD35'; Desc = 'Waveshare ESP32-Touch-LCD-3.5 (ESP32, 16MB)'; Extra = '-DDEVICE_WS_TOUCH_LCD_35' }
+    # 1.54" ESP32-S3 boards (16 MB flash, 8 MB octal PSRAM, native USB): same generic S3 FQBN
+    # as the JC3248W535, plus the DEVICE define that selects the hal_lcd154 shim's pin map.
+    # Built, not yet hardware-validated (December 2026).
+    'WS_LCD154'  = @{ Fqbn = 'esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=opi,FlashMode=dio,CDCOnBoot=cdc'; Folder = 'WS_LCD154'; Desc = 'Waveshare ESP32-S3-(Touch-)LCD-1.54 (ESP32-S3)'; Extra = '-DDEVICE_WS_LCD_154' }
+    'SP_LCD154'  = @{ Fqbn = 'esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=opi,FlashMode=dio,CDCOnBoot=cdc'; Folder = 'SP_LCD154'; Desc = 'Spotpear ESP32-S3-LCD-1.54 MUMA (ESP32-S3)'; Extra = '-DDEVICE_SP_LCD_154' }
 }
 
 # Common flag: matches the PlatformIO fix for the missing gpio_deep_sleep_hold_dis
@@ -119,7 +130,7 @@ if (-not $Target) {
     $i = 1
     $indexMap = @{}
     foreach ($name in $Targets.Keys) {
-        Write-Host ("  [{0}] {1,-11} ({2})" -f $i, $name, $Targets[$name].Desc)
+        Write-Host ("  [{0}] {1,-13} ({2})" -f $i, $name, $Targets[$name].Desc)
         $indexMap[[string]$i] = $name
         $i++
     }

@@ -1,3 +1,4 @@
+#include "M5NSDevice.h"  // before anything else: brings the SD object (or the shim alias of it) the INI writer uses
 #include "M5NSconfig.h"
 #include <Preferences.h>
 

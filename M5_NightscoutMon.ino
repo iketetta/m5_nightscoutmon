@@ -54,7 +54,7 @@
 // M5Stack Arduino / M5Stack-Core2
 
 #include <Arduino.h>
-#include "M5NSDevice.h"  // SD.h + M5Unified, or a non-M5 board shim (-DDEVICE_JC3248W535 / -DDEVICE_WS_TOUCH_LCD_35)
+#include "M5NSDevice.h"  // SD.h + M5Unified, or a non-M5 board shim (-DDEVICE_JC3248W535 / -DDEVICE_WS_TOUCH_LCD_35 / -DDEVICE_WS_LCD_154 / -DDEVICE_SP_LCD_154)
 #include <Preferences.h>
 #include <WiFi.h>
 #include <WiFiMulti.h>
@@ -90,7 +90,7 @@ SHT3X sht30;
 #include "microdot.h"
 MicroDot MD;
 
-String M5NSversion("2026082101");
+String M5NSversion("2026121201");
 
 #define VIBfreq 10000
 #define VIBchannel 14
